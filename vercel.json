@@ -1,15 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "cd client && npm run build",
+  "buildCommand": "bash scripts/build.sh",
   "outputDirectory": "client/dist/website/browser",
-  "rewrites": [
-    {
-      "source": "/docs",
-      "destination": "https://website-docs-ten.vercel.app/"
-    },
-    {
-      "source": "/docs/(.*)",
-      "destination": "https://website-docs-ten.vercel.app/$1"
-    }
-  ]
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
